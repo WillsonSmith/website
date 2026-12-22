@@ -1,5 +1,5 @@
 ---
-title: Telling stories with code.
+title: Telling stories with code
 order: 2
 ---
 

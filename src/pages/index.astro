@@ -1,7 +1,10 @@
 ---
-// The home page, in the modfox brand at Site level: four chapters (from
-// the `index` content collection), each with its constellation as a
-// plotted figure. (Their anchors keep their first names, #sheet-n.)
+// The home page, in the modfox brand at Site level: the name, a bio and
+// the avatar, then three sections from the `index` content collection,
+// each with its constellation drawn in pencil beside the text. Order 1 in
+// the collection is the bio, set under the name rather than as a section.
+// (The sections' anchors keep their first names, #sheet-n, so old links
+// still land.)
 import { getCollection, render } from "astro:content";
 import Sheet from "../layouts/Sheet.astro";
 import { chapters } from "../data/figures";
@@ -17,53 +20,73 @@ const blocks = await Promise.all(
   }),
 );
 
-const total = blocks.length; // the last part carries the contact plate
+const bio = blocks.find((b) => b.order === 1);
+const sections = blocks.filter((b) => b.order !== 1);
 
+/** Off-site, so each opens in a new tab and ends in ↗ (brand/pages.md, "Off-site links"). */
 const links = [
   { url: "https://github.com/willsonsmith", title: "GitHub" },
   { url: "https://www.linkedin.com/in/willsonsmith/", title: "LinkedIn" },
 ];
 
-// Rough width of a star's label in chart units, for its paper patch.
-const patchW = (t: string) => t.length * 6.6 + 8;
+/** The SVG path data of a polyline's points, so it can be a pencil stroke. */
+const pathOf = (points: string) => `M${points.trim().split(/\s+/).join(" L")}`;
+
+/**
+ * A drawing's box: its stars (rings included) and names, with room round
+ * them, in its own units. Drawn at one unit a pixel (at most the column's
+ * width), so every constellation has the same star size and line weight,
+ * whatever its spread, rather than each being stretched to fill a frame.
+ */
+const boxOf = (c: (typeof chapters)[number]) => {
+  const PAD = 10;
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (const s of c.stars) {
+    const r = s.r + (s.bright ? 4 : 0);
+    xs.push(s.x - r, s.x + r);
+    ys.push(s.y - r, s.y + r);
+  }
+  for (const l of c.labels) {
+    const half = l.t.length * 3.6; // about half a 13px B612 word
+    xs.push(l.x - half, l.x + half);
+    ys.push(l.y - 11, l.y + 3);
+  }
+  const x = Math.floor(Math.min(...xs) - PAD);
+  const y = Math.floor(Math.min(...ys) - PAD);
+  const w = Math.ceil(Math.max(...xs) + PAD) - x;
+  const h = Math.ceil(Math.max(...ys) + PAD) - y;
+  return { viewBox: `${x} ${y} ${w} ${h}`, width: w };
+};
 ---
 
 <Sheet title="Willson Smith">
-  <div class="page">
-    <!-- ===== Title ===== -->
+  <div class="page" id="top">
+    <!-- ===== The name, the bio, the avatar ===== -->
     <header class="title">
-      <div class="title__bar">
-        <p class="label">Software developer · Toronto</p>
-        <nav class="title__nav" aria-label="Elsewhere">
-          {
-            links.map(({ url, title }) => (
-              <a class="btn" href={url} target="_blank" rel="noopener">
-                {title}
-              </a>
-            ))
-          }
-          <button type="button" class="btn theme-toggle" aria-pressed="false">
-            <span class="theme-toggle__label">Theme</span>
-            <span class="theme-toggle__value">Light</span>
-          </button>
-        </nav>
-      </div>
+      <nav class="title__bar" aria-label="Elsewhere">
+        {
+          links.map(({ url, title }) => (
+            <a class="link-out" href={url} target="_blank" rel="noopener">
+              {title}
+              <span aria-hidden="true"> ↗</span>
+            </a>
+          ))
+        }
+        <button type="button" class="btn theme-toggle" aria-pressed="false">
+          <span class="theme-toggle__label">Theme</span>
+          <span class="theme-toggle__value">Light</span>
+        </button>
+      </nav>
 
       <div class="title__main">
         <div class="title__words">
           <h1 class="page-title">Willson Smith</h1>
-          <p class="title__lede">
-            A developer who likes to help people do neat things.
-          </p>
-          <ol class="index" aria-label="On this page">
-            {
-              blocks.map(({ order, title }) => (
-                <li>
-                  <a href={`#sheet-${order}`}>{title}</a>
-                </li>
-              ))
-            }
-          </ol>
+          {bio && (
+            <div class="title__bio reading">
+              <bio.Content />
+            </div>
+          )}
         </div>
 
         <figure class="avatar">
@@ -86,37 +109,16 @@ const patchW = (t: string) => t.length * 6.6 + 8;
             </div>
           </div>
         </figure>
-
-        <dl class="plate spec">
-          <div class="plate__head">
-            <span class="label">About</span>
-          </div>
-          <div class="spec__row"><dt class="label">Developer</dt><dd>15+ years</dd></div>
-          <div class="spec__row"><dt class="label">Focus</dt><dd>Front-end → full-stack</dd></div>
-          <div class="spec__row"><dt class="label">Previously</dt><dd>Shopify, 8 years</dd></div>
-          <div class="spec__row"><dt class="label">Location</dt><dd>Toronto, Canada</dd></div>
-          <div class="spec__row"><dt class="label">Status</dt><dd>Working solo · open to projects</dd></div>
-        </dl>
       </div>
-
     </header>
 
-    <!-- ===== Sheets ===== -->
+    <!-- ===== The sections ===== -->
     <main>
       {
-        blocks.map(({ order, title, Content }) => {
+        sections.map(({ order, title, Content }) => {
           const c = chapters[order];
-          const side = order % 2 ? "right" : "left";
           return (
-            <section
-              class:list={["sec", `sec--fig-${side}`]}
-              id={`sheet-${order}`}
-              aria-labelledby={`sheet-${order}-title`}
-            >
-              <div class="sec__rule" data-rough="rule" data-seed={`rule-${order}`}>
-                <span class="css-line" />
-              </div>
-              <p class="label sec__kicker">{c.kicker}</p>
+            <section class="sec" id={`sheet-${order}`} aria-labelledby={`sheet-${order}-title`}>
               <h2 class="section-title" id={`sheet-${order}-title`}>
                 {title}
               </h2>
@@ -124,98 +126,43 @@ const patchW = (t: string) => t.length * 6.6 + 8;
               <div class="sec__body">
                 <div class="prose reading">
                   <Content />
-                  {order === total && (
-                    <div class="plate contact" data-rough="rect" data-seed="contact">
-                      <div class="plate__head">
-                        <span class="label">Contact</span>
-                      </div>
-                      <div class="spec__row">
-                        <span class="label">Email</span>
-                        <a href="mailto:me@willsonsmith.com">
-                          me@willsonsmith.com
-                        </a>
-                      </div>
-                      {links.map(({ url, title }) => (
-                        <div class="spec__row">
-                          <span class="label">{title}</span>
-                          <a href={url} target="_blank" rel="noopener">
-                            {url.replace("https://", "").replace("www.", "")}
-                          </a>
-                        </div>
-                      ))}
-                    </div>
-                  )}
                 </div>
 
-                <figure class="fig">
-                  <div
-                    class="fig__frame"
-                    data-rough="rect"
-                    data-level="straightedge"
-                    data-seed={`frame-${order}`}
-                  >
-                    <span class="hatch fig__hatch" aria-hidden="true" />
-                    <span class="fig__corner label" aria-hidden="true">
-                      {c.fig}
-                    </span>
-                    <svg
-                      viewBox="0 0 340 200"
-                      class="chart"
-                      role="img"
-                      aria-label={`${c.figName}: ${c.stars.length} stars`}
-                    >
-                      <g class="chart__construction">
-                        {[68, 136, 204, 272].map((x) => (
-                          <line x1={x} y1="0" x2={x} y2="200" />
-                        ))}
-                        {[50, 100, 150].map((y) => (
-                          <line x1="0" y1={y} x2="340" y2={y} />
-                        ))}
-                      </g>
-                      <g class="chart__links">
-                        {c.links.map((pts) => (
-                          <polyline points={pts} />
-                        ))}
-                      </g>
-                      <g class="chart__stars">
-                        {c.stars.map((st) => (
-                          <>
-                            {st.bright && (
-                              <circle cx={st.x} cy={st.y} r={st.r + 4} class="chart__ring" />
-                            )}
-                            <circle cx={st.x} cy={st.y} r={st.r} />
-                          </>
-                        ))}
-                      </g>
-                      {c.labels.map((l) => (
-                        <g class="chart__note">
-                          <rect
-                            x={l.x - patchW(l.t) / 2}
-                            y={l.y - 7}
-                            width={patchW(l.t)}
-                            height="12"
-                          />
-                          <text x={l.x} y={l.y + 2.5}>
+                {c && (
+                  <figure class="fig">
+                    <div class="fig__art" data-rough="sketch" data-seed={`fig-${order}`}>
+                      <svg
+                        viewBox={boxOf(c).viewBox}
+                        style={`width: ${boxOf(c).width}px`}
+                        class="chart"
+                        role="img"
+                        aria-label={`${c.name}: ${c.stars.length} stars`}
+                      >
+                        <g class="chart__links">
+                          {c.links.map((pts) => (
+                            <path data-stroke d={pathOf(pts)} />
+                          ))}
+                        </g>
+                        <g class="chart__stars">
+                          {c.stars.map((st) => (
+                            <>
+                              {st.bright && (
+                                <circle cx={st.x} cy={st.y} r={st.r + 4} class="chart__ring" />
+                              )}
+                              <circle cx={st.x} cy={st.y} r={st.r} />
+                            </>
+                          ))}
+                        </g>
+                        {c.labels.map((l) => (
+                          <text class="chart__note" x={l.x} y={l.y}>
                             {l.t}
                           </text>
-                        </g>
-                      ))}
-                    </svg>
-                  </div>
-
-                  <div class="dim" aria-hidden="true">
-                    <span class="dim__tick" />
-                    <span class="dim__line" />
-                    <span class="dim__value"><span class="num">{c.stars.length}</span> stars</span>
-                    <span class="dim__line" />
-                    <span class="dim__tick" />
-                  </div>
-
-                  <figcaption>
-                    <span class="label">{c.fig}</span> {c.figName}
-                  </figcaption>
-
-                </figure>
+                        ))}
+                      </svg>
+                    </div>
+                    <figcaption>{c.name}</figcaption>
+                  </figure>
+                )}
               </div>
             </section>
           );
@@ -223,6 +170,10 @@ const patchW = (t: string) => t.length * 6.6 + 8;
       }
     </main>
 
+    <footer class="foot">
+      <p>Willson Smith, Toronto</p>
+      <a href="#top">Back to top</a>
+    </footer>
   </div>
 </Sheet>
 

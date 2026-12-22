@@ -2,12 +2,17 @@
 
 willsonsmith.com: Willson Smith's personal site, built with Astro. One page
 (`src/pages/index.astro`) at modfox's **Site** level, in modfox-kit 0.15's
-language: one centred column on plain paper (no grid, nothing drawn round
-it), its four parts still numbered as sheets ("Sheet 1 of 4"); B612 in
-sentence case (mono for numbers only), section titles in B612 rather than
-handwriting, and plates with rounded corners on a raised face, their pencil
-edges following the corners (2026-12-22). Deployed by Netlify from `main` (`netlify.toml`), so
-merging to `main` ships it.
+language (2026-12-22): one centred column on plain paper, at most 20
+modules; the name with a bio under it and the avatar beside them; then
+three sections set apart by space, not rules, each with its text on the
+left and its constellation drawn in pencil beside it; a short footer.
+B612 in sentence case (mono for numbers only), Newsreader for the reading
+text, graphite at night. Deployed by Netlify from `main` (`netlify.toml`),
+so merging to `main` ships it.
+
+The copy is in `src/content/index/`: `Intro.md` (order 1) is the bio under
+the name, not a section; the rest are the sections, in `order`. Each
+section's anchor keeps its first name (`#sheet-n`), so old links land.
 
 ## Commands
 
@@ -33,11 +38,13 @@ This site follows the brand with its **own implementation**, not the kit's
 
 - `src/styles/modfox-tokens.css`: modfox's vellum skin, vellum by day and
   graphite at night (the kit's values, 0.15), under the older token names
-  (`--red`, `--blue`, `--paper-on-sheet`), plus the kit's `--raised`,
-  `--surface`, corners by role and `--lift`.
-- `src/styles/sheet.css`: the page column, sections, plates, figures.
-- `src/scripts/pencil.ts`: the hand-drawn lines (Rough.js), each over a
-  `.css-line` fallback.
+  (`--red`, `--blue`), plus the kit's `--raised`, `--surface`, corners by
+  role and `--lift`.
+- `src/styles/sheet.css`: the page column, the type scale, the top, the
+  sections, the drawings, the footer.
+- `src/scripts/pencil.ts`: each constellation's lines redrawn in pencil
+  (Rough.js, the kit's sketch stroke) and drawn on as its section arrives,
+  over the clean SVG lines as the fallback; and the avatar's shade-in.
 - `src/layouts/Sheet.astro`, `src/data/figures.ts`, `src/content/`: the page's
   structure and copy.
 
