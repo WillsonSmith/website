@@ -1,14 +1,12 @@
 /*
- * willsonsmith.com as a set of numbered sheets.
- * Brand level: Site (personal site). Visible grid, a solid sheet with a
- * pencil-sketched edge, "Sheet n of N" sections, pencil rules drawn on.
- * Type and plates follow modfox-kit 0.15 (studio's language): B612 in
- * sentence case, mono for numbers, rounded plates on a raised face; the
- * grid and the sheet are this site's own choice, kept.
+ * willsonsmith.com, at modfox's Site level (personal site), in modfox-kit
+ * 0.15's language: one column on plain paper (no grid, no sheet round it),
+ * "Sheet n of N" sections with pencil rules drawn on, B612 in sentence case
+ * (mono for numbers), rounded plates on a raised face.
  *
- * Instrument (plain CSS): grid, buttons, spec plates,
+ * Instrument (plain CSS): buttons, spec plates,
  *   plotted stars and constellation lines, dimension lines.
- * Hand (Rough.js, see scripts/pencil.ts): the sheet's edge, section rules,
+ * Hand (Rough.js, see scripts/pencil.ts): section rules,
  *   figure boxes, the contact plate's edge. Each has a
  *   `.css-line` version underneath that shows without script / under
  *   reduced motion / if the drawing layer fails.
@@ -60,7 +58,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: flow-root; /* the sheet's margin mustn't collapse through */
+  display: flow-root; /* the page's margin mustn't collapse through */
 }
 h1,
 h2,
@@ -83,34 +81,28 @@ a {
   transition: color var(--instrument) ease;
 }
 
-/* ---------- The sheet ----------
-   Widths are odd whole modules so a centred sheet lands on grid lines
-   (the grid is centred too). */
-body.grid-paper {
-  background-position: 50% 0;
-}
-.sheet {
+/* ---------- The page ----------
+   One centred column on the paper, in whole modules; nothing drawn round it. */
+.page {
   --cols: 23;
   --pad: var(--m);
   position: relative;
   width: calc(var(--m) * var(--cols));
   margin: calc(var(--m) * 2) auto;
   padding: 0 var(--pad);
-  border: 1px solid var(--ink); /* until the pencil edge is down */
-  background: var(--paper); /* solid: the grid shows round the sheet, not through it */
 }
 @media (max-width: 1250px) {
-  .sheet {
+  .page {
     --cols: 19;
   }
 }
 @media (max-width: 1050px) {
-  .sheet {
+  .page {
     --cols: 15;
   }
 }
 @media (max-width: 860px) {
-  .sheet {
+  .page {
     width: auto;
     margin: calc(var(--m) * 1.4) calc(var(--fifth) * 3);
     --pad: calc(var(--fifth) * 2);
@@ -566,11 +558,6 @@ body.grid-paper {
   visibility: hidden;
 }
 .hand [data-rough="rect"] {
-  border-color: transparent;
-}
-/* The sheet's edge isn't drawn on (it's the paper), so its border stays
-   until the pencil edge is actually down. */
-.hand-ready [data-rough="sheet"] {
   border-color: transparent;
 }
 /* A figure's inside is shaded in after its box is drawn. */

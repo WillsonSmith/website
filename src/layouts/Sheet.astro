@@ -1,7 +1,7 @@
 ---
-// The page layout: one sheet from a set of technical drawings (a modfox
-// Site-level page that keeps its grid and sheet). Vellum by day, blueprint by night (follows the system, with a
-// manual override).
+// The page layout: a modfox Site-level page, its content in one column
+// on plain paper. Vellum by day, blueprint by night (follows the system,
+// with a manual override).
 import "../styles/fonts.css";
 import "../styles/modfox-tokens.css";
 import "../styles/sheet.css";
@@ -52,7 +52,7 @@ const description =
       })();
     </script>
   </head>
-  <body class="grid-paper">
+  <body>
     <!-- All code is intentionally unminified so that others can learn. -->
     <slot />
   </body>

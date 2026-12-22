@@ -6,7 +6,7 @@
    ============================================================ */
 
 :root {
-  --paper: #e9eeeb; /* the sheet, and the face of anything covering it */
+  --paper: #e9eeeb; /* the page: what content sits on */
   --ink: #2e353b; /* lines and body text */
   --ink-2: #4f585e; /* labels and secondary text */
   --rule: #9aa3a8; /* light dividers, dashed outlines, placeholders */
@@ -18,7 +18,7 @@
   --tape: rgb(214 196 140 / 0.62); /* masking tape, if anything is taped down */
   --raised: #f7f9f8; /* a step lighter than the paper: a plate's face (modfox-kit 0.15) */
 
-  /* A surface that sits on the sheet: the grid shows faintly through. */
+  /* A figure's face: the paper, a touch see-through. */
   --paper-on-sheet: color-mix(in srgb, var(--paper) 80%, transparent);
   /* A solid face in the page: a plate. */
   --surface: var(--raised);
@@ -107,21 +107,6 @@ h3 {
 .num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-}
-
-/* The drawn grid, for Sheet-level apps: a minor line every fifth, a major
-   line every module. */
-.grid-paper {
-  background-image:
-    linear-gradient(var(--grid-2) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-2) 1px, transparent 1px),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size:
-    var(--m) var(--m),
-    var(--m) var(--m),
-    var(--fifth) var(--fifth),
-    var(--fifth) var(--fifth);
 }
 
 @media (prefers-reduced-motion: reduce) {

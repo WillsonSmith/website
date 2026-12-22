@@ -1,13 +1,12 @@
 # CLAUDE.md
 
 willsonsmith.com: Willson Smith's personal site, built with Astro. One page
-(`src/pages/index.astro`) at modfox's **Site** level, drawn as a set of
-numbered sheets on solid paper over the grid, its edge sketched in pencil (no
-drafting frame). The kit's Site level has no grid or sheet since 0.15.0; this
-site keeps both as its own choice, and takes the rest of the kit's language:
-B612 in sentence case (mono for numbers only), section titles in B612 rather
-than handwriting, and plates with rounded corners on a raised face, their
-pencil edges following the corners (2026-12-22). Deployed by Netlify from `main` (`netlify.toml`), so
+(`src/pages/index.astro`) at modfox's **Site** level, in modfox-kit 0.15's
+language: one centred column on plain paper (no grid, nothing drawn round
+it), its four parts still numbered as sheets ("Sheet 1 of 4"); B612 in
+sentence case (mono for numbers only), section titles in B612 rather than
+handwriting, and plates with rounded corners on a raised face, their pencil
+edges following the corners (2026-12-22). Deployed by Netlify from `main` (`netlify.toml`), so
 merging to `main` ships it.
 
 ## Commands
@@ -36,7 +35,7 @@ This site follows the brand with its **own implementation**, not the kit's
   night (the kit's night is graphite now; this site keeps blueprint), under
   the older token names (`--red`, `--blue`, `--paper-on-sheet`), plus the
   kit's `--raised`, `--surface`, corners by role and `--lift`.
-- `src/styles/sheet.css`: the sheet, its frame, sections, plates, figures.
+- `src/styles/sheet.css`: the page column, sections, plates, figures.
 - `src/scripts/pencil.ts`: the hand-drawn lines (Rough.js), each over a
   `.css-line` fallback.
 - `src/layouts/Sheet.astro`, `src/data/figures.ts`, `src/content/`: the page's
