@@ -45,10 +45,17 @@ about as much as a ~600px side does (`rough.ts` does this for the sheet).
 
 ## Drawing lines on
 
-At Sheet level (and Drafted, if it suits), a hand line starts blank and is drawn
-on the first time it's well into view. The exception is the **sheet's edge**:
-it's there from the start (see layout.md), and only its CSS border shows until
-the pencil layer loads.
+At Site level (and App, if it suits), a hand line starts blank and is drawn
+on the first time it's well into view. The exception is the edge of anything that
+frames the page from the start (a demo's frame, a fixed tray): it's simply
+there, and only its CSS border shows until the pencil layer loads.
+
+**Or not at all.** An app whose surfaces open many times a day (a menu bar
+popover, a launcher) can have its lines simply there on load, still in
+pencil, as the sheet's edge is: `startKit({ drawOn: false })` or
+`wireRough(targets, { drawOn: false })`, and no `html.drafting` in the
+`<head>` script, so the CSS lines show until the pencil ones replace them.
+Things that open still pop (motion.md); only the drawing on goes.
 
 - Reveal each stroke in **held chunks on the 12fps beat**, one drawing per
   ~120px of travel, 2–12 drawings. Animate the stroke dash and step it. Don't
@@ -81,7 +88,7 @@ the pencil layer loads.
 
 ## The pencil-grain filter
 
-Larger handwriting (titles, the wordmark's notes) goes through an SVG filter so
+Larger handwriting (where it survives: an illustration's words) goes through an SVG filter so
 it has graphite grain. The text stays real, selectable text.
 
 ```html

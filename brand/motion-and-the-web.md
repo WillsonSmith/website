@@ -25,7 +25,7 @@ Both are right for what they're for, and the brand already has both:
 | Hand-drawn motion (the pop) | Character       | The brand: held poses, overshoot and squash, sound on a drawing      |
 
 The level decides which a page gets. **Quiet** uses only instrument motion:
-a tool used all day shouldn't perform for its user. Sheet, Drafted and
+a tool used all day shouldn't perform for its user. Site, App and
 Product use hand-drawn motion for what the user draws or opens, and
 instrument motion for chrome (see motion.md).
 
@@ -53,6 +53,10 @@ reason:
     the kit handles Escape, Tab and pressing elsewhere;
   - dialogs don't use `closedby`: the kit's `popDialog` catches Escape, and
     a click outside closes only when the press began outside too.
+
+**No page transitions.** A page simply loads: modfox.ca tried
+cross-document view transitions and took them off. Motion is for what opens
+and what's drawn on a page, not for moving between pages.
 
 ## Where the guidance decides, even for cartoon motion
 

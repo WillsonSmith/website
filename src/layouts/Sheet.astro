@@ -1,13 +1,13 @@
 ---
-// The modfox "Sheet" layout: the page is one sheet from a set of technical
-// drawings. Vellum by day, blueprint by night (follows the system, with a
-// manual override).
+// The page layout: a modfox Site-level page, its content in one column
+// on plain paper. Vellum by day, graphite at night (follows the system,
+// with a manual override).
 import "../styles/fonts.css";
 import "../styles/modfox-tokens.css";
 import "../styles/sheet.css";
-// Preloaded: the faces on screen at first paint. (B612 italic is one word
-// in the prose, so it loads when it's needed.)
-const preload = ["b612-400", "b612-700", "b612-mono-400", "caveat-500-hand"].map(
+// Preloaded: the faces on screen at first paint. (Newsreader's italic is
+// the quote's, further down, so it loads when it's needed.)
+const preload = ["newsreader", "b612-400", "b612-700", "b612-mono-400"].map(
   (face) => `/fonts/${face}.woff2`,
 );
 
@@ -28,7 +28,7 @@ const description =
     <meta name="description" content={description} />
     <!-- Kept in step with --paper in each theme. -->
     <meta name="theme-color" content="#e9eeeb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#173f66" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#2a2f32" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -52,17 +52,8 @@ const description =
       })();
     </script>
   </head>
-  <body class="grid-paper">
+  <body>
     <!-- All code is intentionally unminified so that others can learn. -->
-    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-      <filter id="pencil" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="warp" />
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="rough" />
-        <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="9" result="grain" />
-        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.1 0 0 0 1.45" result="tooth" />
-        <feComposite in="rough" in2="tooth" operator="in" />
-      </filter>
-    </svg>
     <slot />
   </body>
 </html>

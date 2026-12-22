@@ -1,5 +1,5 @@
 ---
-title: Defeating Dragons
+title: Defeating dragons
 order: 3
 ---
 

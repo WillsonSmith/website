@@ -14,11 +14,11 @@ their credits are in this kit: `src/kit/sound.ts`, `sound/` and
 
 ## How much sound an app gets
 
-| Level       | Sound                                                                   |
-| ----------- | ----------------------------------------------------------------------- |
-| **Sheet**   | Everything below                                                        |
-| **Drafted** | Control clicks, dialog open and close, pop-out cards. No drawing sounds |
-| **Quiet**   | None, or control clicks at most, off until switched on                  |
+| Level     | Sound                                                                   |
+| --------- | ----------------------------------------------------------------------- |
+| **Site**  | Everything below                                                        |
+| **App**   | Control clicks, dialog open and close, pop-out cards. No drawing sounds |
+| **Quiet** | None, or control clicks at most, off until switched on                  |
 
 ## The rules
 

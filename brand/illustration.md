@@ -23,11 +23,26 @@ bigger, drawn by hand, and there to be noticed.
   clean SVG stays underneath as the fallback.
 - **Few strokes.** A recognisable silhouette in under ten strokes. It's a margin
   sketch, not an engraving.
+- **One line weight on a page.** Drawings are authored at different scales, so
+  their strokes don't scale with them (`vector-effect: non-scaling-stroke`):
+  1.7px clean and 1.4px in pencil on screen, whatever the drawing's size.
 - **Sized in modules.** The speaker is 1.6 × 1.2 modules.
 - **Tilted, like a note dashed off in the margin.** About −3°: past the 1.5°
   for small hand-drawn things, because an illustration is bigger and meant to
   look placed by hand. A control that belongs to it (its button) tilts with it,
   the one case where a control sits off square.
+
+## Redrawn in pencil
+
+`sketchArt(el)` (sketch.ts) does the sketching for any drawing in a `.sketch`
+element: each `path[data-stroke]` gets a pencil copy beside it (in the same
+group, with the same classes, so an accent stays where it was), once Rough.js
+has loaded and the browser is idle, and the clean strokes hide. Seeds are
+fixed, so it's the same sketch every visit; give each drawing on a page its
+own starting seed. At the Quiet level, without script, or if Rough.js fails,
+the clean strokes stay. Mark an accent stroke `.sketch__accent`. modfox.ca's
+section drawings, essay art and project sketches all draw this way; see
+[pages.md](pages.md) for how they sit beside a heading.
 
 ## States are strokes
 
@@ -39,7 +54,7 @@ stroke you can hear. Reduced motion shows each state at once.
 ## As a control
 
 When an illustration is pressable (a call to action), pair it with a real
-button in label type, so it reads as something to press: the speaker sits
+button (B612, sentence case), so it reads as something to press: the speaker sits
 beside "Turn on sound", whose box is a sketched rounded rectangle (a boxed
 button, see components.md). The whole thing is one `<button>` with an
 accessible name (`aria-label="Sound"`, `aria-pressed`); the picture is
