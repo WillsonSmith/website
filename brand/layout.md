@@ -1,52 +1,42 @@
 # Layout
 
-## The grid is the table, you read on the paper
+## Plain paper, space between things
 
-At Sheet level the grid is the drafting table, not the page you read. It fills
-the whole background (`--paper` with the grid drawn on it), and the content
-sits on a **sheet** of solid paper laid on top (`--sheet`). The grid shows
-round the sheet, not through it: around the edge it says "drawing", and the
-paper you read on stays quiet. (Drawn through the paper too, even faintly, the
-grid reads as noise behind the text.)
+Content sits on the paper (`--paper`). There's no grid drawn behind it and no
+sheet laid over it: both were tried on modfox.ca and taken off as noise.
 
-- **Body text never sits on the grid.** Put it on the sheet, on a plate, or on
-  a solid patch.
-- **The sheet is plain by default:** its edge, and nothing else. It sits on
-  module lines (width in whole modules, centred with the grid) with one module
-  of padding (one fifth on phones). On a phone it fills the screen less a
-  sliver of table, rather than rounding down to whole modules: every px counts
-  there, and nothing on the plain paper needs to meet the table's lines.
-- **Its edge is sketched in pencil,** like a spec plate's ("gone over twice",
-  see [linework.md](linework.md)), so the sheet reads as a larger plate. It's
-  there from the start, not drawn on: it's the paper the drawing is made on,
-  and a page-long edge drawn on would hold up every other line. Its CSS border
-  shows until the pencil layer loads, and stays as the fallback.
-- **The grid is drawn, faintly:** a minor line every fifth of a module
-  (`--grid`), a major one every module (`--grid-2`), centred on the page so the
-  sheet lands on its lines.
-- **One sheet per page,** usually. A long page can stack sheets with a module
-  of table showing between them, each its own "Sheet N of M".
+- **Sections are open,** separated by space and their headings, not by rules
+  or boxes: about 88px apart (64px on phones) on a page, less in an app.
+- **A line only where space fails.** Where space alone can't tell a lead from
+  what supports it, a faint, short line beside the lead is fine: a mark
+  beside the thing that leads, never a border around the support.
+- **Floating surfaces are raised.** Where the page is the app's own paper,
+  trays, cards, menus, windows and dialogs use `--raised`, a step lighter than
+  the paper, so they don't vanish into it.
+- **Even spacing reads as calm.** Things of one kind (a row of avatars, a set
+  of cards) sit on an even grid with equal gaps. Don't offset them to say
+  "random" or "playful"; if the order means nothing, say so in words.
 
-## The frame (optional)
+In the kit: `.page` is the column (about 1080px, side padding that grows
+with the screen) and `.section + .section` is the space between sections. A
+personal site's own pages, and their type scale, are in [pages.md](pages.md).
 
-A personal Sheet-level site can dress its sheet as a full drawing: a 2px border
-plus a 1px outline 6px out (the double rule, ruled, so not sketched), zone
-references in the margin (1–8 across, A–F down), and a title block at the foot
-(site, author, revision). It's character, not structure, and it's the most
-literal part of the motif: use it sparingly, and leave it off product pages,
-tools and the template. modfox.ca tried it and took it off as noise.
+## The module
 
-## Drafted and Quiet
-
-Drafted apps keep the module as the measure, and draw the grid faintly or not
-at all. Quiet apps don't draw it. Either way, content sits on `--surface`
-panels or straight on `--paper`.
+The module (`--m`) is still the measure at the Site and App levels: sizes and
+gaps in whole modules or fifths where it's easy. It's never drawn. A content
+column of about 1080px on a page, with `max(16px, 4vw)` side padding.
 
 ## Product pages
 
-No grid. The page is `--paper`, flat, with a faint film grain fixed over the
-whole viewport (`--grain`, about 3% light, 5% dark): texture without lines.
-Sections are open, separated by space and their headings, not boxes; only the
-framed demo and the odd panel get an edge (in pencil). A content column of
-about 1080px with `max(16px, 4vw)` side padding, sections about 88px apart (64px
-on phones). See [product.md](product.md).
+The page is `--paper`, flat, with a faint film grain fixed over the whole
+viewport (`--grain`, about 3% light, 5% dark): texture without lines. Only the
+framed demo and the odd panel get an edge (in pencil). See
+[product.md](product.md).
+
+## What went
+
+The grid as a drafting table, the paper sheet over it, its sketched edge, the
+drawing frame (double rule, zone numbers, title block) and "Sheet N of M"
+sections. If an app needs a visible grid for its own work (a layout tool, say),
+that grid belongs to the app's content, not to the brand.

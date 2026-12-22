@@ -3,21 +3,20 @@
 Patterns, not code: build them in whatever stack the app uses. Before inventing
 a component, check whether one of these already does the job.
 
-## Drafting components
+## Page components
 
-**Section (a sheet).** A top rule (hand-drawn at Sheet and Drafted levels), then
-a `.label` kicker ("Sheet 2 of 3 · Details") above a heading. At Sheet level the
-heading is handwritten in graphite (`--ink`, never blue). Elsewhere it's B612.
-At Sheet level, number the sections and keep "of N" right.
+**Section.** A B612 heading and, if it helps, a line or two saying what the
+section holds, set apart from the section before by space, not a rule. No
+kicker unless it tells the reader something true; never "Sheet 2 of 3".
 
-**Spec plate.** The drafting card. It arrives outline first: its edge goes
+**Plate.** The card for details. It arrives outline first: its edge goes
 round, then it's lettered in a row per drawing (see Outline, then contents, in
-motion.md). It has a ruled edge (gone over twice if
-hand-drawn, a 1px `--ink` border if not), a paper face
-(`--sheet`) when it sits on the sheet or a solid face (`--surface`) in a dialog, a
-header row at least one module tall, an optional short description in
-`--ink-2`, then `dt`/`dd` rows: a `.label` column about 2.4 modules wide, mono
-values, and `--rule` dividers. Rows are `0.6 × --m` tall. List only the fields
+motion.md). It has a ruled edge with a tray's 10px corners (gone over twice if
+hand-drawn, a 1px `--ink` border if not), a solid face (`--surface`) in the
+page or a raised one (`--raised`) when it floats, a header row at least one
+module tall, an optional short description in `--ink-2`, then `dt`/`dd` rows:
+a `.label` column about 2.4 modules wide (sentence case), values in sans
+(mono for numbers), and `--rule` dividers. Rows are `0.6 × --m` tall. List only the fields
 that apply. Good for: project summaries, settings groups, detail views, record
 metadata.
 
@@ -29,15 +28,19 @@ across a range), never as decoration.
 in the middle ("TBD", "In progress"). It's the drafting way to show something
 that isn't done yet: loading slots, unfinished features, empty media.
 
-**Empty state.** A placeholder, or a small handwritten note in the note colour with
-a hand-drawn arrow pointing at what to do. This is the best place to spend a
-Quiet app's one hand-drawn accent.
+**Empty state.** A placeholder, or one plain sentence saying what to do next
+("No notes yet. Point at something to leave one."), with a small illustration
+if the app has room. This is the best place to spend a Quiet app's one
+hand-drawn accent: the illustration, not handwriting.
 
-**Note on the drawing.** A short label (`.label` or handwriting) on a solid
-`--surface` patch so lines don't run through it. Use one only when it tells the
-reader something true and useful ("See sheet 3", "TBD"); a note that only
-imitates a drawing ("Datum A", "Ø 2.4 mod typ.") is noise. Decorative notes
-are `aria-hidden`.
+**Hover label.** The name of an icon-only control: a small `--raised` plate
+10px from the control (above it, or beside it on a side tray), B612 12.5px,
+`--ink`, a 1px `--rule` edge, with the control's key in a `kbd` box when it
+has one. It opens on hover **and on keyboard focus**, closes on Escape, and
+never holds anything that isn't also the control's accessible name. Touch has
+no hover, so where touch matters the words go beside the icon instead.
+`wireHoverLabel` (hover-label.ts) does all this: the name is the control's
+`aria-label` (or `data-label`), the key its `data-key`.
 
 **Pop-out card.** For detail about something on the page: a speech bubble
 sketched in pencil ("quick sketch" roughness) with its tail touching the thing
@@ -68,7 +71,8 @@ open.
 Never put anything _only_ here: the facts it shows are also reachable without
 it.
 
-**Dialog.** A `<dialog>` holding one plate with a solid face, settled square. It
+**Dialog.** A `<dialog>` holding one plate with a raised face (`--raised`),
+settled square. It
 pops out of whatever opened it (on ones, with a third of the sway) and snaps
 back into it, however it's closed, so route every close through one animated
 close function. It opens half a drawing after the release click of whatever
@@ -100,11 +104,11 @@ is in the page from the start (`CONFIRM_HTML`), so its edge is sketched.
 
 **Popover menu.** A short list to choose from, opened by a button: what a
 `<select>` would be (`menuButton`, `menuField` in menu.ts). The button is an
-instrument, like the rows and fields it sits among: square, a 1px `--rule`
-border, mono text naming the choice or what it does ("Move to…"), and a thin
-caret. The menu is a transient surface, so it's drawn by hand: a rounded box
-(the boxed button's 10px corners) sketched in pencil, over a crisp rounded
-border as the fallback, with a solid `--surface` face and no shadow. It pops
+instrument, like the rows and fields it sits among: a 1px `--rule` border with
+8px corners, B612 in sentence case naming the choice or what it does ("Move
+to…"), and a thin caret. The menu is a transient surface, so it's drawn by hand: a rounded box
+(a tray's 10px corners) sketched in pencil, over a crisp rounded
+border as the fallback, with a `--raised` face and the barely-there shadow. It pops
 out of its button (the card's poses, a third of the sway, settling square: it's
 read and used) with the card's pop on its first drawing out, and snaps back into
 the button when it closes; reduced motion just shows it. It opens in the top layer
@@ -148,8 +152,8 @@ native `datetime-local` input (`dateField` in date.ts). It's instruments: a
 date to type (YYYY-MM-DD, mono) with a square calendar button joined to its
 right, and a time to type (24-hour HH:MM). What's typed loosely ("7:30 pm") is
 written out in full once you move on; what isn't a date or time gets an
-`--accent` border. The calendar is a transient surface, as a menu is: a solid
-`--surface` face in a rounded box, sketched in pencil over a crisp rounded
+`--accent` border. The calendar is a transient surface, as a menu is: a
+`--raised` face in a rounded box, sketched in pencil over a crisp rounded
 border as the fallback (the crisp border alone at Quiet), popping out of its
 button (growing in, at Quiet), in the top layer.
 
@@ -165,49 +169,67 @@ button (growing in, at Quiet), in the top layer.
   page turns it into one, in the person's time zone, when it needs to.
 
 **Circle (avatar).** An avatar ringed in `--ink` inside a dashed compass ring a
-fifth of a module out, centred on a grid intersection. When several appear
-together, they're all the same size, so no position implies rank. Live status:
+fifth of a module out. When several appear together, they're all the same
+size on an even grid with equal gaps, so no position implies rank; if the
+order is random, say so in words rather than offsetting them. Live status:
 a red-pencil arc around the ring and a handwritten red "live". In dense lists,
 ring the avatar in red instead.
 
 **Masking tape.** Two translucent `--tape` strips across the corners of a
-picture "stuck" to the sheet, varied between neighbours. Only at Sheet level.
+picture of art, varied between neighbours: how a print hangs. It belongs to
+the art, not the interface, so it's for showing art (Site level), never for
+dressing up controls or panels.
 
 ## Everyday controls
 
 Mostly instruments: crisp and quiet, the brand showing in their type and colour,
 not in wobbles. The one exception is a boxed button's box.
 
-- **Button.** `.label` text (mono uppercase), a `--surface` face, padding in
-  fifths. At Sheet and Drafted level its box is drawn by hand: a rounded
-  rectangle (about 10px corners) sketched with Rough.js like a pop-out card's
+- **Button.** B612 13px in sentence case, a verb and an object ("Show more",
+  "Add note"), in the words someone would use to ask for it. A button with a
+  label has no icon. A `--surface` face, padding in fifths. Two actions are two
+  buttons side by side, never joined into one tray (that's a toolbar's job). At
+  Site and App level its box is drawn by hand: a rounded
+  rectangle (a button's 6px corners) sketched with Rough.js like a pop-out card's
   edge (roughness ~0.9, gone over twice, vertices pinned so the corners stay
   joined), drawn on like any other hand line, and in the button's own colour so
   it turns `--accent` with the label on hover. Underneath, a crisp 1px rounded
   border in the same colour is the fallback (no script, reduced motion, the
   pencil layer failing). It sits square unless it's part of an illustration.
-  In Quiet apps: a 1px `--ink` border with square corners. The primary button
+  In Quiet apps: a crisp 1px `--ink` border with the same corners. The primary button
   inverts (`--ink` face, `--paper` text). Hover: `--accent` text and box. At
   Product level buttons are crisp and rounded, in sentence case: see product.md. No
   gradients, shadows or smooth pills.
 - **Text link / quiet button.** Inherits the text colour and turns `--accent` on
-  hover. An underline is fine.
+  hover. In running text it's underlined; standing alone it's underlined on
+  hover only. Something that acts on the page is a button, however quiet.
+- **Toolbar.** Modes and tools for one thing, in one place: a segmented control
+  in a tray with a pencil edge (10px corners, over a crisp 1px fallback), 44px
+  tall. Segments are icons, 30px tall, at least 40px wide, split by short
+  `--rule` separators (16px, hidden either side of the chosen one). The chosen
+  segment has an `--ink` face (an outline at night) with 6px corners. Each icon
+  has a hover label with its key. Only one mode is on at a time, so every mode
+  lives here; a view setting (zoom) goes where convention puts it, in its own
+  small tray. Words beside the icons on touch. `.toolbar` with `.seg`
+  buttons, wired by `wireToolbar` (toolbar.ts): a segment with `aria-pressed`
+  is a mode, one without is an action, and the arrow keys move along it.
 - **Choosing from a list.** A popover menu (above), not a native `<select>`,
   whose open list the browser draws in its own style.
 - **Input.** A bottom border only (a line to write on) or a 1px `--rule` box,
   with the `.label` above it and mono for numbers and codes. Focus is the blue
-  ring. Errors are written in the accent below the field: a short handwritten or
-  `.label` note, plus `aria-describedby`.
+  ring. Errors are written in the accent below the field in label type, plus
+  `aria-describedby`, and clear as soon as what they're about is fixed.
 - **Checkbox / radio.** A small square or circle in `--ink`. The checked mark
   can be a hand-drawn tick: it's the user's mark on the drawing. The kit's
   checkbox is `.check` (kit.css): a native checkbox in its label, drawn
   with `appearance: none` and a masked tick. The label is the press target
   (44px tall) and clicks like a button.
-- **Table.** Reads like a drawing's schedule: `.label` column headers, mono for
+- **Table.** Plain: `.label` column headers, mono for
   numbers (right-aligned, `tabular-nums`), `--rule` row dividers, no zebra
   stripes, no fill on the header. The selected row gets a `--faint` wash.
-- **Tabs.** `.label` text with a 2px `--ink` underline under the active tab,
-  moving with instrument motion.
+- **Tabs.** B612 text with a 2px `--ink` underline under the active tab,
+  moving with instrument motion. Only for switching between panels: a filter
+  over one list is toggle buttons (`aria-pressed`), even if it looks like tabs.
 - **Toast / status.** A small plate with a solid face that comes from the edge it
   sits at with instrument motion. Red pencil only if something needs action.
 - **Icons.** Thin single-weight line icons in `currentColor`, square caps,
@@ -216,7 +238,7 @@ not in wobbles. The one exception is a boxed button's box.
   [illustration.md](illustration.md).
 - **Settings.** A page's settings (the theme, sound) are rare choices, so
   they wait behind one gear, in the same place on every page: an icon-sized
-  gear in a circle with a `--surface` face, floating in the bottom-right
+  gear in a circle with a `--raised` face, floating in the bottom-right
   corner above the page (`<modfox-settings>`, settings.ts; last in the
   `<body>`, so it's last in the tab order too). It opens a popover menu:
   **Theme**, one of Auto, Light and Dark (Auto says what the system shows
@@ -226,5 +248,5 @@ not in wobbles. The one exception is a boxed button's box.
   else fixed there: something anchored to the bottom that would reach the
   corner (a toast, on a phone) sits at `--settings-clear`.
 - **Loading.** A placeholder box, or a line drawing itself on in held drawings.
-  No spinners at Sheet or Drafted level. At Quiet, a thin instrument progress
+  No spinners at Site or App level. At Quiet, a thin instrument progress
   bar.
