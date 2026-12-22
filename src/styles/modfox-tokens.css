@@ -35,6 +35,8 @@
 
   --font-sans: "B612", system-ui, sans-serif;
   --font-mono: "B612 Mono", ui-monospace, monospace;
+  /* Long reading only: the prose, the lede, the quote (modfox-kit 0.15). */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
 
   --m: 50px; /* one module: sizes and places everything */
   --fifth: calc(var(--m) / 5); /* one minor line */

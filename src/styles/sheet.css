@@ -164,16 +164,27 @@ a {
   padding-block: var(--m);
 }
 
-.wordmark {
+/* ---------- The type scale (brand/pages.md) ----------
+   Page title (the name), section titles, the reading serif for prose;
+   B612 at 15px for everything else, labels at 12px bold. */
+.page-title {
   font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: calc(var(--m) * 1.4);
-  line-height: calc(var(--m) * 1.4);
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 44px);
+  line-height: 1.12;
+}
+.reading {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.6;
+  max-width: 34em;
 }
 .title__lede {
-  margin-top: calc(var(--fifth) * 2);
+  margin-top: calc(var(--fifth) * 3);
   max-width: calc(var(--m) * 8);
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.45;
   color: var(--ink-2);
 }
 
@@ -186,15 +197,13 @@ a {
   border-top: 1px solid var(--ink);
 }
 .index a {
-  display: grid;
-  grid-template-columns: calc(var(--m) * 1.6) 1fr;
+  display: flex;
   align-items: center;
-  min-height: calc(var(--m) * 0.6);
+  min-height: calc(var(--m) * 0.7);
   border-bottom: 1px solid var(--rule);
   text-decoration: none;
 }
-.index a:hover,
-.index a:hover .label {
+.index a:hover {
   color: var(--red);
 }
 
@@ -288,6 +297,10 @@ a {
 /* ---------- Spec plate ---------- */
 .plate {
   position: relative;
+  /* B612 even inside the reading text (the contact plate sits in it). */
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
   border: 1px solid var(--ink);
   border-radius: var(--corner-tray);
   background: var(--surface);
@@ -414,12 +427,9 @@ a {
   }
 }
 
-/* Prose from the markdown content */
-.prose {
-  max-width: 62ch;
-}
+/* Prose from the markdown content, in the reading serif (.reading). */
 .prose p {
-  margin-bottom: calc(var(--fifth) * 2);
+  margin-bottom: calc(var(--fifth) * 3);
 }
 .prose strong {
   font-weight: 700;
@@ -431,11 +441,13 @@ a {
 }
 .prose .block-wrapper__figure blockquote p {
   margin: 0;
-  font-size: 17px;
-  line-height: 1.55;
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.45;
 }
 .prose .block-wrapper__figure figcaption {
   margin-top: var(--fifth);
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 12px;
   color: var(--ink-2);
@@ -530,7 +542,7 @@ a {
   color: var(--ink-2);
 }
 .fig figcaption {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--ink-2);
 }
 .fig figcaption .label {

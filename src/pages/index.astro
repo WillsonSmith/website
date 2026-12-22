@@ -1,8 +1,7 @@
 ---
-// The home page, drawn in the modfox brand at Sheet level.
-// The same four chapters (from the `index` content collection) become
-// four sheets of one drawing set; each chapter's constellation becomes a
-// plotted figure.
+// The home page, in the modfox brand at Site level: four chapters (from
+// the `index` content collection), each with its constellation as a
+// plotted figure. (Their anchors keep their first names, #sheet-n.)
 import { getCollection, render } from "astro:content";
 import Sheet from "../layouts/Sheet.astro";
 import { chapters } from "../data/figures";
@@ -18,7 +17,7 @@ const blocks = await Promise.all(
   }),
 );
 
-const total = blocks.length;
+const total = blocks.length; // the last part carries the contact plate
 
 const links = [
   { url: "https://github.com/willsonsmith", title: "GitHub" },
@@ -52,18 +51,15 @@ const patchW = (t: string) => t.length * 6.6 + 8;
 
       <div class="title__main">
         <div class="title__words">
-          <h1 class="wordmark">Willson Smith</h1>
+          <h1 class="page-title">Willson Smith</h1>
           <p class="title__lede">
             A developer who likes to help people do neat things.
           </p>
-          <ol class="index" aria-label="Sheets in this set">
+          <ol class="index" aria-label="On this page">
             {
               blocks.map(({ order, title }) => (
                 <li>
-                  <a href={`#sheet-${order}`}>
-                    <span class="label">Sheet {order}</span>
-                    <span class="index__title">{title}</span>
-                  </a>
+                  <a href={`#sheet-${order}`}>{title}</a>
                 </li>
               ))
             }
@@ -120,15 +116,13 @@ const patchW = (t: string) => t.length * 6.6 + 8;
               <div class="sec__rule" data-rough="rule" data-seed={`rule-${order}`}>
                 <span class="css-line" />
               </div>
-              <p class="label sec__kicker">
-                Sheet {order} of {total} · {c.kicker}
-              </p>
+              <p class="label sec__kicker">{c.kicker}</p>
               <h2 class="section-title" id={`sheet-${order}-title`}>
                 {title}
               </h2>
 
               <div class="sec__body">
-                <div class="prose">
+                <div class="prose reading">
                   <Content />
                   {order === total && (
                     <div class="plate contact" data-rough="rect" data-seed="contact">

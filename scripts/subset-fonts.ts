@@ -1,7 +1,8 @@
 // Cut the site's fonts down to the characters it can actually show, and
 // write them to public/fonts/ (loaded by src/styles/fonts.css).
 //
-// - B612 and B612 Mono set prose that comes from the markdown, so they keep
+// - Newsreader (the reading serif, variable: weight and optical size) and
+//   B612 and B612 Mono set prose that comes from the markdown, so they keep
 //   all of printable ASCII, the punctuation Astro's smartypants turns quotes
 //   and dashes into, and any other character in the content, templates and
 //   src/data (what the page can show; not code comments). New
@@ -56,6 +57,16 @@ const LATIN =
 const outside = (chars: string) => [...chars].filter((c) => !LATIN.test(c));
 
 const FACES: { from: string; to: string; chars: string }[] = [
+  {
+    from: "../@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2",
+    to: "newsreader.woff2",
+    chars: text,
+  },
+  {
+    from: "../@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2",
+    to: "newsreader-italic.woff2",
+    chars: text,
+  },
   { from: "b612/files/b612-latin-400-normal.woff2", to: "b612-400.woff2", chars: text },
   { from: "b612/files/b612-latin-400-italic.woff2", to: "b612-400-italic.woff2", chars: text },
   { from: "b612/files/b612-latin-700-normal.woff2", to: "b612-700.woff2", chars: text },
