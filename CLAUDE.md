@@ -21,7 +21,7 @@ section's anchor keeps its first name (`#sheet-n`), so old links land.
 | `bun run dev` | Subset the fonts, then the Astro dev server |
 | `bun run build` | Subset the fonts, then build to `dist/` (Netlify runs `npm run build`) |
 | `bun run check` | `astro check`: types and Astro diagnostics. Must pass |
-| `bun run fonts` | `scripts/subset-fonts.ts`: subset B612 and B612 Mono to the characters the page uses. Re-run after changing text |
+| `bun run fonts` | `scripts/subset-fonts.ts`: subset Newsreader, B612 and B612 Mono to the characters the page uses. Re-run after changing text |
 | `bun run update:guidance` | Refresh the `modern-web-guidance` skill (its instructions and `skills-lock.json`); review the diff in a PR |
 
 ## The brand (modfox-kit)
