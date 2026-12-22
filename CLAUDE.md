@@ -31,10 +31,10 @@ with the global `modfox-kit` skill.
 This site follows the brand with its **own implementation**, not the kit's
 `src/kit/` (the project skill's pointers to `src/kit/` don't apply here):
 
-- `src/styles/modfox-tokens.css`: modfox's vellum skin by day, blueprint at
-  night (the kit's night is graphite now; this site keeps blueprint), under
-  the older token names (`--red`, `--blue`, `--paper-on-sheet`), plus the
-  kit's `--raised`, `--surface`, corners by role and `--lift`.
+- `src/styles/modfox-tokens.css`: modfox's vellum skin, vellum by day and
+  graphite at night (the kit's values, 0.15), under the older token names
+  (`--red`, `--blue`, `--paper-on-sheet`), plus the kit's `--raised`,
+  `--surface`, corners by role and `--lift`.
 - `src/styles/sheet.css`: the page column, sections, plates, figures.
 - `src/scripts/pencil.ts`: the hand-drawn lines (Rough.js), each over a
   `.css-line` fallback.

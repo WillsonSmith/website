@@ -14,17 +14,17 @@
 
 /* ---------- Manual print override (app addition, both themes) ---------- */
 :root[data-theme="dark"] {
-  --paper: #173f66;
-  --ink: #e8f1f7;
-  --ink-2: #a9c4d8;
-  --rule: #5f86a8;
-  --faint: rgb(159 208 255 / 0.2);
-  --grid: rgb(232 241 247 / 0.06);
-  --grid-2: rgb(232 241 247 / 0.13);
-  --red: #ff8a75;
-  --blue: #9fd0ff;
-  --tape: rgb(232 241 247 / 0.2);
-  --raised: #1e4a75;
+  --paper: #2a2f32;
+  --ink: #e9eeeb;
+  --ink-2: #b3bcb8;
+  --rule: #6b7478;
+  --faint: rgb(143 188 230 / 0.2);
+  --grid: rgb(233 238 235 / 0.06);
+  --grid-2: rgb(233 238 235 / 0.13);
+  --red: #f2806f;
+  --blue: #8fbce6;
+  --tape: rgb(214 196 140 / 0.3);
+  --raised: #343a3d;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
