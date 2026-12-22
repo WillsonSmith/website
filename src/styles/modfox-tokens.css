@@ -1,6 +1,6 @@
 /* ============================================================
    modfox brand tokens
-   Pale vellum by day, blueprint by night. B612 + B612 Mono + Caveat.
+   Pale vellum by day, blueprint by night. B612, and B612 Mono for numbers.
    Copy into the app as-is. Add app tokens below, with a value for both themes.
    Keep <meta name="theme-color"> in step with --paper in each theme.
    ============================================================ */
@@ -16,15 +16,25 @@
   --red: #b83a2e; /* red pencil: what's happening, what you're pointing at */
   --blue: #2f5d8a; /* blue pencil: modfox's own notes, the focus ring */
   --tape: rgb(214 196 140 / 0.62); /* masking tape, if anything is taped down */
+  --raised: #f7f9f8; /* a step lighter than the paper: a plate's face (modfox-kit 0.15) */
 
   /* A surface that sits on the sheet: the grid shows faintly through. */
   --paper-on-sheet: color-mix(in srgb, var(--paper) 80%, transparent);
+  /* A solid face in the page: a plate. */
+  --surface: var(--raised);
+
+  /* Corners by role (modfox-kit 0.15). */
+  --corner-mark: 3px; /* small marks */
+  --corner-button: 6px; /* buttons */
+  --corner-field: 8px; /* fields, figures */
+  --corner-tray: 10px; /* plates */
+  /* What floats: a hairline and a 3px blur. */
+  --lift: 0 1px 3px color-mix(in srgb, var(--ink) 14%, transparent);
   /* What a dialog's backdrop washes the page out with. Never darken. */
   --wash: color-mix(in srgb, var(--paper) 78%, transparent);
 
   --font-sans: "B612", system-ui, sans-serif;
   --font-mono: "B612 Mono", ui-monospace, monospace;
-  --font-hand: "Caveat", "Bradley Hand", cursive;
 
   --m: 50px; /* one module: sizes and places everything */
   --fifth: calc(var(--m) / 5); /* one minor line */
@@ -45,6 +55,7 @@
     --red: #ff8a75;
     --blue: #9fd0ff;
     --tape: rgb(232 241 247 / 0.2);
+    --raised: #1e4a75;
     color-scheme: dark;
   }
 }
@@ -85,13 +96,17 @@ h3 {
   text-wrap: balance;
 }
 
-/* The brand's most recognisable type: field names, column heads, kickers. */
+/* Field names, column heads, kickers: B612 bold, in sentence case. */
 .label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 12px;
   color: var(--ink-2);
+}
+/* Mono is for numbers only. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 /* The drawn grid, for Sheet-level apps: a minor line every fifth, a major

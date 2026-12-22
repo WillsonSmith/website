@@ -1,9 +1,13 @@
 # CLAUDE.md
 
 willsonsmith.com: Willson Smith's personal site, built with Astro. One page
-(`src/pages/index.astro`) drawn as a modfox **Sheet**: a set of numbered sheets
-on solid paper over the grid, its edge sketched in pencil (no drafting
-frame). Deployed by Netlify from `main` (`netlify.toml`), so
+(`src/pages/index.astro`) at modfox's **Site** level, drawn as a set of
+numbered sheets on solid paper over the grid, its edge sketched in pencil (no
+drafting frame). The kit's Site level has no grid or sheet since 0.15.0; this
+site keeps both as its own choice, and takes the rest of the kit's language:
+B612 in sentence case (mono for numbers only), section titles in B612 rather
+than handwriting, and plates with rounded corners on a raised face, their
+pencil edges following the corners (2026-12-22). Deployed by Netlify from `main` (`netlify.toml`), so
 merging to `main` ships it.
 
 ## Commands
@@ -13,7 +17,7 @@ merging to `main` ships it.
 | `bun run dev` | Subset the fonts, then the Astro dev server |
 | `bun run build` | Subset the fonts, then build to `dist/` (Netlify runs `npm run build`) |
 | `bun run check` | `astro check`: types and Astro diagnostics. Must pass |
-| `bun run fonts` | `scripts/subset-fonts.ts`: subset B612, B612 Mono and Caveat to the characters the page uses. Re-run after changing text |
+| `bun run fonts` | `scripts/subset-fonts.ts`: subset B612 and B612 Mono to the characters the page uses. Re-run after changing text |
 | `bun run update:guidance` | Refresh the `modern-web-guidance` skill (its instructions and `skills-lock.json`); review the diff in a PR |
 
 ## The brand (modfox-kit)
@@ -28,8 +32,10 @@ with the global `modfox-kit` skill.
 This site follows the brand with its **own implementation**, not the kit's
 `src/kit/` (the project skill's pointers to `src/kit/` don't apply here):
 
-- `src/styles/modfox-tokens.css`: modfox's vellum/blueprint skin, under the
-  older token names (`--red`, `--blue`, `--paper-on-sheet`).
+- `src/styles/modfox-tokens.css`: modfox's vellum skin by day, blueprint at
+  night (the kit's night is graphite now; this site keeps blueprint), under
+  the older token names (`--red`, `--blue`, `--paper-on-sheet`), plus the
+  kit's `--raised`, `--surface`, corners by role and `--lift`.
 - `src/styles/sheet.css`: the sheet, its frame, sections, plates, figures.
 - `src/scripts/pencil.ts`: the hand-drawn lines (Rough.js), each over a
   `.css-line` fallback.

@@ -28,7 +28,7 @@ export const chapters: Record<number, Chapter> = {
       { x: 96, y: 100, r: 2.2 },
     ],
     links: ["276,52 242,68 208,82 176,94 150,128 104,134 96,100 176,94"],
-    labels: [{ x: 250, y: 40, t: "POLARIS" }],
+    labels: [{ x: 250, y: 40, t: "Polaris" }],
   },
   2: {
     kicker: "Approach",
@@ -42,7 +42,7 @@ export const chapters: Record<number, Chapter> = {
       { x: 168, y: 150, r: 2 },
     ],
     links: ["180,54 150,96 168,150 208,150 188,108 150,96"],
-    labels: [{ x: 196, y: 50, t: "VEGA" }],
+    labels: [{ x: 196, y: 50, t: "Vega" }],
   },
   3: {
     kicker: "Practice",

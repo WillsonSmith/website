@@ -25,8 +25,8 @@ const links = [
   { url: "https://www.linkedin.com/in/willsonsmith/", title: "LinkedIn" },
 ];
 
-// Rough width of a mono label in chart units, for its paper patch.
-const patchW = (t: string) => t.length * 6.4 + 8;
+// Rough width of a star's label in chart units, for its paper patch.
+const patchW = (t: string) => t.length * 6.6 + 8;
 ---
 
 <Sheet title="Willson Smith">
@@ -125,7 +125,7 @@ const patchW = (t: string) => t.length * 6.4 + 8;
               <p class="label sec__kicker">
                 Sheet {order} of {total} · {c.kicker}
               </p>
-              <h2 class="hand-title" id={`sheet-${order}-title`}>
+              <h2 class="section-title" id={`sheet-${order}-title`}>
                 {title}
               </h2>
 
@@ -139,14 +139,14 @@ const patchW = (t: string) => t.length * 6.4 + 8;
                       </div>
                       <div class="spec__row">
                         <span class="label">Email</span>
-                        <a class="mono" href="mailto:me@willsonsmith.com">
+                        <a href="mailto:me@willsonsmith.com">
                           me@willsonsmith.com
                         </a>
                       </div>
                       {links.map(({ url, title }) => (
                         <div class="spec__row">
                           <span class="label">{title}</span>
-                          <a class="mono" href={url} target="_blank" rel="noopener">
+                          <a href={url} target="_blank" rel="noopener">
                             {url.replace("https://", "").replace("www.", "")}
                           </a>
                         </div>
@@ -214,7 +214,7 @@ const patchW = (t: string) => t.length * 6.4 + 8;
                   <div class="dim" aria-hidden="true">
                     <span class="dim__tick" />
                     <span class="dim__line" />
-                    <span class="dim__value">{c.stars.length} stars</span>
+                    <span class="dim__value"><span class="num">{c.stars.length}</span> stars</span>
                     <span class="dim__line" />
                     <span class="dim__tick" />
                   </div>

@@ -63,6 +63,24 @@ const LEVELS: Record<string, Options> = {
   twice: { roughness: 1.2, bowing: 1.2, disableMultiStroke: false, preserveVertices: true },
 };
 
+/**
+ * A rounded rectangle `w`×`h` px with corner radius `r`, as SVG path data,
+ * inset half a px so a 1px stroke sits on the border (modfox-kit's rough.ts).
+ * With `r` 0 it's a plain box.
+ */
+function roundedBox(w: number, h: number, r: number): string {
+  const c = Math.min(r, w / 2, h / 2);
+  const [x0, y0, x1, y1] = [0.5, 0.5, w - 0.5, h - 0.5];
+  const n = (v: number): string => v.toFixed(1);
+  return [
+    `M${n(x0 + c)},${n(y0)}`,
+    `L${n(x1 - c)},${n(y0)} Q${n(x1)},${n(y0)} ${n(x1)},${n(y0 + c)}`,
+    `L${n(x1)},${n(y1 - c)} Q${n(x1)},${n(y1)} ${n(x1 - c)},${n(y1)}`,
+    `L${n(x0 + c)},${n(y1)} Q${n(x0)},${n(y1)} ${n(x0)},${n(y1 - c)}`,
+    `L${n(x0)},${n(y0 + c)} Q${n(x0)},${n(y0)} ${n(x0 + c)},${n(y0)}`,
+  ].join(" ");
+}
+
 /** A stable seed per element, so a redraw keeps the same wobble. */
 function seedOf(key: string): number {
   let h = 2166136261;
@@ -145,7 +163,9 @@ function makeItem(el: HTMLElement, rough: Rough): Item | null {
       return [...svg.querySelectorAll("path")];
     };
   } else if (kind === "rect") {
-    // A box edge, drawn over the element's (now transparent) 1px border.
+    // A box edge, drawn over the element's (now transparent) 1px border,
+    // with the same corners as that border: a plate's tray corners, a
+    // figure's field corners (modfox-kit 0.15).
     const level = el.dataset.level ?? "twice";
     const target = el.querySelector(".chart");
     const hatch = el.querySelector<HTMLElement>(".hatch");
@@ -158,7 +178,10 @@ function makeItem(el: HTMLElement, rough: Rough): Item | null {
       svg.style.inset = "-1px";
       svg.style.width = `${w}px`;
       svg.style.height = `${h}px`;
-      const box = rc.rectangle(0.5, 0.5, w - 1, h - 1, opts(level, { strokeWidth: 1.1 }));
+      const corner = Number.parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+      // Corners pinned (preserveVertices, in both levels) so the curves stay
+      // joined to the sides; split into one stroke per segment like a square box.
+      const box = rc.path(roundedBox(w, h, corner), opts(level, { strokeWidth: 1.1 }));
       // Round one side at a time; "straightedge" boxes have one pass, the others two.
       splitStrokes(box, LEVELS[level]?.disableMultiStroke ? 1 : 2);
       svg.appendChild(box);
